@@ -7,13 +7,13 @@ body{background:radial-gradient(60vmax 60vmax at var(--gx,20%) var(--gy,10%),col
 #fxc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .ph>header.top,.ph>.scr,.ph>nav.tb{position:relative;z-index:1}
 h1{background:linear-gradient(90deg,var(--ink),var(--pl) 60%,var(--tl));-webkit-background-clip:text;background-clip:text;color:transparent}
-.cd,.k{position:relative;overflow:hidden;border:1px solid transparent;background:linear-gradient(color-mix(in srgb,var(--sf) 86%,transparent),color-mix(in srgb,var(--sf) 86%,transparent)) padding-box,linear-gradient(135deg,color-mix(in srgb,var(--pl) 50%,var(--ln)),var(--ln) 45%,color-mix(in srgb,var(--tl) 45%,var(--ln))) border-box;backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 10px 30px -18px #000a,inset 0 1px #ffffff14;transition:box-shadow .3s}
+.cd,.k{position:relative;overflow:hidden;border:1px solid transparent;background:linear-gradient(color-mix(in srgb,var(--sf) 86%,transparent),color-mix(in srgb,var(--sf) 86%,transparent)) padding-box,linear-gradient(135deg,color-mix(in srgb,var(--pl) 50%,var(--ln)),var(--ln) 45%,color-mix(in srgb,var(--tl) 45%,var(--ln))) border-box;box-shadow:0 10px 30px -18px #000a,inset 0 1px #ffffff14;transition:box-shadow .3s}
 .cd:hover,.k:hover{box-shadow:0 18px 40px -18px color-mix(in srgb,var(--pl) 60%,transparent),inset 0 1px #ffffff22}
 .cd:before,.k:before,.hero:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(200px circle at var(--mx,50%) var(--my,-40%),#ffffff20,transparent 65%)}
 .cd:hover:before,.k:hover:before,.hero:hover:before{opacity:1}
 .hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#0f2d7a,#2f6bff,#14b8c4,#6a5cff,#0f2d7a);background-size:300% 100%;animation:fxFlow 12s ease infinite;box-shadow:0 20px 50px -20px #2f6bff99}
 .hero:after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,#ffffff30,transparent);transform:skewX(-20deg);animation:fxShine 5s ease-in-out infinite}
-nav.tb{margin:0 12px calc(10px + env(safe-area-inset-bottom,0px));padding:6px;border:1px solid var(--ln);border-radius:26px;background:color-mix(in srgb,var(--sf) 78%,transparent);backdrop-filter:blur(18px);box-shadow:0 14px 34px -12px #000b}
+nav.tb{margin:0 12px calc(10px + env(safe-area-inset-bottom,0px));padding:6px;border:1px solid var(--ln);border-radius:26px;background:color-mix(in srgb,var(--sf) 78%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 14px 34px -12px #000b}
 nav button{transition:color .3s,transform .2s,background .3s}
 nav button:active{transform:scale(.9)}
 nav button[aria-current=true]{background:linear-gradient(160deg,color-mix(in srgb,var(--pl) 24%,transparent),color-mix(in srgb,var(--tl) 16%,transparent));box-shadow:0 0 22px -4px color-mix(in srgb,var(--pl) 70%,transparent)}
@@ -26,10 +26,9 @@ nav button[aria-current=true] svg{filter:drop-shadow(0 0 6px var(--pl));animatio
 .hub:before,.hub:after{content:"";position:absolute;inset:-12px;border:1px solid var(--pl);border-radius:50%;opacity:0;animation:fxPing 3s ease-out infinite}
 .hub:after{animation-delay:1.5s}
 .oc{background:linear-gradient(160deg,color-mix(in srgb,var(--sf) 94%,transparent),color-mix(in srgb,var(--sf2) 85%,transparent))}
-.oc:not(.fr){filter:saturate(.75)}
 .oc.fr{border-color:transparent;background:linear-gradient(var(--sf),var(--sf)) padding-box,conic-gradient(from var(--a),var(--pl),var(--tl),#a78bfa,var(--pl)) border-box;animation:fxRot 4s linear infinite}
-svg circle[stroke-linecap]{filter:saturate(1.3) drop-shadow(0 0 3px #ffffff55);transition:stroke-dasharray 1.3s cubic-bezier(.2,.8,.2,1)}
-.tr b{position:relative;overflow:hidden;filter:saturate(1.25)}
+svg circle[stroke-linecap]{transition:stroke-dasharray 1.3s cubic-bezier(.2,.8,.2,1)}
+.tr b{position:relative;overflow:hidden}
 .tr b:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#ffffff55,transparent);transform:translateX(-100%);animation:fxBar 2.6s 1.2s ease-in-out infinite}
 .age-wrap{border-radius:16px;overflow:hidden;border:1px solid var(--ln);box-shadow:0 14px 40px -20px #000}
 #th{transition:transform .3s,box-shadow .3s}#th:hover{transform:rotate(180deg);box-shadow:0 0 18px -2px var(--pl)}
@@ -51,7 +50,7 @@ const D=document,$=s=>D.querySelector(s),ph=$('.ph'),scr=$('#scr'),calm=matchMed
 const fa=n=>(+n).toLocaleString('fa-IR'),en=s=>s.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٬,]/g,'');
 /* ذرات و خطوط ارتباطی پس‌زمینهٔ گوشی */
 if(!calm&&ph){const c=D.createElement('canvas');c.id='fxc';ph.prepend(c);const x=c.getContext('2d');let w,h,P=[],a='#4f7cff',b='#2dd4bf',n=0;
-const rs=()=>{const r=ph.getBoundingClientRect();w=c.width=r.width;h=c.height=r.height;P=Array.from({length:Math.round(w*h/9000)},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:Math.random()*1.6+.6}))};
+const rs=()=>{const r=ph.getBoundingClientRect();w=c.width=r.width;h=c.height=r.height;P=Array.from({length:Math.round(w*h/14000)},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:Math.random()*1.6+.6}))};
 rs();addEventListener('resize',rs);
 (function f(){if(!D.hidden){if(n++%40==0){const k=getComputedStyle(ph);a=k.getPropertyValue('--pl').trim()||a;b=k.getPropertyValue('--tl').trim()||b}
 x.clearRect(0,0,w,h);P.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;x.globalAlpha=.55;x.fillStyle=i%2?a:b;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();
