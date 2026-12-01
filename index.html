@@ -60,7 +60,48 @@ input.q{width:100%;border:1px solid var(--ln);background:var(--sf2);color:var(--
 .st.on{color:var(--ink)}.st.on i{background:var(--tl);border-color:var(--tl);color:#fff}
 .note{font-size:11px;color:var(--mu);text-align:center;margin-top:12px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---------- درگاه ورود سینمایی PAT ---------- */
+#patGate{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#123b70 0%,#071426 42%,#02060d 100%);color:#fff;font-family:Vazirmatn,Tahoma,sans-serif}
+#patGate:before,#patGate:after{content:"";position:absolute;width:70vmax;height:70vmax;border:1px solid #58baff20;border-radius:50%;animation:patOrbit 18s linear infinite}
+#patGate:after{width:95vmax;height:95vmax;animation-duration:28s;animation-direction:reverse;border-color:#1b9cdb18}
+.pat-stars{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 15% 25%,#9bdcffaa 50%,transparent 100%),radial-gradient(1px 1px at 72% 18%,#fff9 50%,transparent 100%),radial-gradient(2px 2px at 84% 72%,#60c8ff99 50%,transparent 100%),radial-gradient(1px 1px at 32% 82%,#fff9 50%,transparent 100%),radial-gradient(1px 1px at 54% 54%,#b5e7ff99 50%,transparent 100%);background-size:380px 380px;opacity:.65;animation:patDrift 24s linear infinite}
+.pat-gate-inner{position:relative;z-index:2;width:min(440px,calc(100% - 38px));text-align:center}
+.pat-logo{height:170px;display:flex;align-items:center;justify-content:center;gap:8px;perspective:700px;direction:ltr}
+.pat-logo span{display:inline-block;font-family:Arial,sans-serif;font-size:clamp(76px,18vw,112px);font-weight:900;letter-spacing:-8px;color:#eaf8ff;text-shadow:0 0 12px #63c8ff,0 0 35px #168cff,0 12px 45px #000;opacity:0;transform:translate3d(0,90px,-300px) rotateX(75deg) scale(.25);animation:patAssemble 1.15s cubic-bezier(.16,.85,.25,1) forwards}
+.pat-logo span:nth-child(2){animation-delay:.38s;color:#8fdcff}.pat-logo span:nth-child(3){animation-delay:.76s;color:#fff}
+.pat-kicker{font-size:12px;letter-spacing:4px;color:#8ebfe4;margin-top:-3px;opacity:0;animation:patFade .8s 1.8s forwards}
+.pat-login{margin:34px auto 0;padding:24px 22px 20px;border:1px solid #7ccaff45;border-radius:22px;background:linear-gradient(145deg,#102b49d9,#081626eF);box-shadow:0 22px 80px #0008,inset 0 1px #ffffff18;backdrop-filter:blur(16px);opacity:0;transform:translateY(22px) scale(.97);pointer-events:none;transition:opacity .7s,transform .7s}
+#patGate.ready .pat-login{opacity:1;transform:none;pointer-events:auto}
+.pat-login h2{font-size:18px;margin:0 0 5px;color:#f3faff}.pat-login p{font-size:12px;color:#9bbbd5;margin:0 0 18px}
+#patPass{width:100%;height:50px;border:1px solid #4d83ac;background:#061321;color:#fff;border-radius:12px;text-align:center;letter-spacing:9px;font:700 22px Arial,sans-serif;outline:none}
+#patPass:focus{border-color:#65c7ff;box-shadow:0 0 0 3px #39aaff22}
+#patEnter{width:100%;height:48px;margin-top:12px;border:0;border-radius:12px;color:#061426;font:800 14px Vazirmatn,Tahoma,sans-serif;cursor:pointer;background:linear-gradient(100deg,#67c8ff,#d6f3ff);box-shadow:0 8px 25px #168cff35;transition:transform .2s,filter .2s}
+#patEnter:hover{filter:brightness(1.08);transform:translateY(-2px)}
+#patError{height:22px;margin-top:9px;color:#ff9098;font-size:12px}
+.pat-secure{font-size:10px;color:#668aa8;margin-top:16px;letter-spacing:1px}
+@keyframes patAssemble{0%{opacity:0;transform:translate3d(0,90px,-300px) rotateX(75deg) scale(.25);filter:blur(14px)}65%{opacity:1;transform:translate3d(0,-8px,25px) rotateX(-8deg) scale(1.08);filter:blur(0)}100%{opacity:1;transform:translate3d(0,0,0) rotateX(0) scale(1);filter:drop-shadow(0 0 14px #2caaff)}}
+@keyframes patFade{to{opacity:1}}@keyframes patOrbit{to{transform:rotate(360deg)}}@keyframes patDrift{to{background-position:380px 190px}}
+@media(prefers-reduced-motion:reduce){#patGate *,#patGate:before,#patGate:after{animation:none!important;transition:none!important}.pat-logo span{opacity:1;transform:none}}
+
 </style></head><body>
+
+<div id="patGate" role="dialog" aria-modal="true" aria-label="ورود امن به PAT">
+  <div class="pat-stars"></div>
+  <div class="pat-gate-inner">
+    <div class="pat-logo" aria-label="PAT"><span>P</span><span>A</span><span>T</span></div>
+    <div class="pat-kicker">PARS AZMAY TEB · PROJECT CONTROL</div>
+    <form class="pat-login" id="patLoginForm">
+      <h2>ورود به مرکز کنترل PAT</h2>
+      <p>برای ادامه، رمز امنیتی خود را وارد کنید</p>
+      <input id="patPass" type="password" inputmode="numeric" autocomplete="current-password" maxlength="6" placeholder="••••••" aria-label="رمز امنیتی" required>
+      <button id="patEnter" type="submit">ورود به اپلیکیشن</button>
+      <div id="patError" role="alert" aria-live="polite"></div>
+      <div class="pat-secure">SECURE ACCESS · PAT MANAGEMENT SYSTEM</div>
+    </form>
+  </div>
+</div>
+
 <div class="ph">
 <header class="top"><div><h1>مرکز کنترل پروژه PAT</h1><div class="sub">پارس آزمای طب · هفته ۳ مهر ۱۴۰۵</div></div><button id="th" aria-label="تغییر تم">◐</button></header>
 <main class="scr" id="scr"></main>
@@ -163,5 +204,27 @@ cs.forEach((c,i)=>c.onclick=()=>{if(mv>6)return;const a=((i*S+rot)%360+540)%360-
 (function f(){if(!document.body.contains(o))return;if(!drag){if(tg!==null){rot+=(tg-rot)*.12;if(Math.abs(tg-rot)<.3)tg=null}else{rot+=vel;vel*=.94;if(!calm&&!hov&&Math.abs(vel)<.05)rot+=.14}}
 rg.style.transform=`translateZ(-200px) rotateY(${rot}deg)`;
 cs.forEach((c,i)=>{c.style.transform=`rotateY(${i*S}deg) translateZ(200px)`;const a=((i*S+rot)%360+540)%360-180;c.style.opacity=Math.max(.3,1-Math.abs(a)/140);c.classList.toggle('fr',Math.abs(a)<S/2)});raf=requestAnimationFrame(f)})()}
+
+/* ---------- کنترل ورود ---------- */
+const patGate=document.getElementById('patGate');
+const patForm=document.getElementById('patLoginForm');
+const patPass=document.getElementById('patPass');
+const patError=document.getElementById('patError');
+let patUnlocked=false;
+setTimeout(()=>{patGate.classList.add('ready');patPass.focus({preventScroll:true});},2850);
+patForm.addEventListener('submit',e=>{
+  e.preventDefault();
+  if(patPass.value==='123456'){
+    patUnlocked=true;patError.textContent='';
+    patGate.style.transition='opacity .65s, transform .65s';
+    patGate.style.opacity='0';patGate.style.transform='scale(1.025)';
+    setTimeout(()=>patGate.remove(),680);
+  }else{
+    patError.textContent='رمز واردشده صحیح نیست؛ دوباره تلاش کنید.';
+    patPass.value='';patPass.focus();
+    patPass.animate([{transform:'translateX(0)'},{transform:'translateX(-7px)'},{transform:'translateX(7px)'},{transform:'translateX(0)'}],{duration:260});
+  }
+});
+
 const h0=location.hash.slice(1);go(V[h0]?h0:'home');
 </script></body></html>
