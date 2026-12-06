@@ -67,7 +67,7 @@ body.locked .ph>header.top,body.locked .ph>.scr,body.locked .ph>nav.tb{opacity:0
 .ph>header.top,.ph>.scr,.ph>nav.tb{transition:transform 1.1s cubic-bezier(.2,.8,.2,1),opacity .9s,filter .9s}
 #gate{position:absolute;inset:0;z-index:4;overflow:hidden;color:#fff;font-family:Vazirmatn,Tahoma,sans-serif;background:radial-gradient(ellipse at 50% 28%,#10346a 0%,#08162b 42%,#02060d 100%);transition:transform 1.15s cubic-bezier(.6,0,.2,1),opacity .9s .2s,filter 1s}
 #gate.open{transform:scale(2.6);opacity:0;filter:blur(12px);pointer-events:none}
-#gc{position:absolute;inset:0}
+#gc{position:absolute;inset:0;width:100%;height:100%;display:block}
 .gi{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 20px calc(22px + env(safe-area-inset-bottom,0px))}
 .gk{position:absolute;left:0;right:0;top:var(--ty,40px);text-align:center;font:600 10px Arial,sans-serif;letter-spacing:6px;color:#8ebfe4;opacity:0;transform:translateY(10px);transition:opacity 1.1s,transform 1.1s,letter-spacing 2.2s}
 #gate.tag .gk{opacity:1;transform:none;letter-spacing:2.5px}
